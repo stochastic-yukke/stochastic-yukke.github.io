@@ -18,11 +18,10 @@ const { frontmatter, hero = false } = Astro.props;
 const isNote = Boolean(frontmatter);
 const title = Astro.props.title ?? frontmatter?.title;
 
-// scripts/subset_fonts.pyが読み取る値；書き換えたらスクリプトを再実行してねー
 const siteName = '真砂なす数なき山顚の';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 
-// hero用: サイト名を縦書きで並べる列の字数
+// hero
 const heroSplit = [4, 3, 3];
 const heroChars = [...siteName].map((ch, k) => {
   let g = 0;
@@ -110,37 +109,92 @@ const heroChars = [...siteName].map((ch, k) => {
         if (!document.querySelector('.has-hero')) return;
         var root = document.documentElement;
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
+
         var meta = document.querySelector('meta[name="theme-color"]');
         var sky = document.querySelector('.night-sky');
-        var ticking = false;
+        var spacer = document.querySelector('.hero-spacer');
 
-        function update() {
-          ticking = false;
-          
-          var spacer = document.querySelector('.hero-spacer');
-          var scrollDist = spacer ? spacer.offsetHeight : innerHeight * 1.5;
-          
+        var scrollDist = 1;
+        var targetP = 0;
+        var currentP = 0;
+        var rafId = 0;
+        var lastTime = 0;
+        var lastSkyHidden = null;
+        var lastThemeDark = null;
+
+        function measure() {
+          var h = spacer ? spacer.offsetHeight : 0;
+          scrollDist = h > 0 ? h : innerHeight * 1.5;
+        }
+
+        function calcTarget() {
           var p = Math.min(Math.max(scrollY / scrollDist, 0), 1);
-          if (reduce) p = scrollY > 40 ? 1 : 0;
+          return reduce ? (scrollY > 40 ? 1 : 0) : p;
+        }
+
+        function apply(p) {
           root.style.setProperty('--p', p.toFixed(4));
-          
-          if (sky) {
-            sky.style.visibility = p === 1 ? 'hidden' : 'visible';
+
+          var skyHidden = p >= 0.999;
+          if (sky && skyHidden !== lastSkyHidden) {
+            lastSkyHidden = skyHidden;
+            sky.style.visibility = skyHidden ? 'hidden' : 'visible';
           }
-          
-          if (meta) {
-            meta.setAttribute('content', p < 1 ? '#0b101d' : '#f5f2eb');
+
+          var themeDark = p < 0.999;
+          if (meta && themeDark !== lastThemeDark) {
+            lastThemeDark = themeDark;
+            meta.setAttribute('content', themeDark ? '#0b101d' : '#f5f2eb');
           }
+        }
+
+        function render(now) {
+          // safariがちでカス
+          var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+          lastTime = now;
+
+          // フレームレート非依存Lerp
+          var factor = 1 - Math.exp(-10 * dt);
+          currentP += (targetP - currentP) * factor;
+
+          if (Math.abs(targetP - currentP) < 0.0005) {
+            currentP = targetP;
+            apply(currentP);
+            rafId = 0;
+            lastTime = 0;
+            return;
+          }
+
+          apply(currentP);
+          rafId = requestAnimationFrame(render);
         }
 
         function onScroll() {
-          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+          targetP = calcTarget();
+          if (reduce) {
+            currentP = targetP;
+            apply(currentP);
+            return;
+          }
+          if (!rafId) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(render);
+          }
         }
 
+        function onResize() {
+          measure();
+          onScroll();
+        }
+
+        // 初回
+        measure();
+        targetP = calcTarget();
+        currentP = targetP;
+        apply(currentP);
+
         addEventListener('scroll', onScroll, { passive: true });
-        addEventListener('resize', onScroll);
-        update();
+        addEventListener('resize', onResize, { passive: true });
 
         var canvas = document.getElementById('starfield');
         if (canvas) {
@@ -148,11 +202,11 @@ const heroChars = [...siteName].map((ch, k) => {
           var w = window.innerWidth;
           var h = window.screen.height;
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          
+
           canvas.width = w * dpr;
           canvas.height = h * dpr;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          
+
           var n = Math.round((w * h) / 4500);
           for (var i = 0; i < n; i++) {
             ctx.beginPath();

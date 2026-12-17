@@ -251,7 +251,7 @@ const { file } = Astro.props;
         case 'zoom-in': zoomBy(1.15); break;
         case 'zoom-out': zoomBy(1 / 1.15); break;
         case 'fit': fitWidth(); break;
-        case 'outline': setOutline(outlinePanel.hidden); break;
+        case 'outline': setOutline(Boolean(outlinePanel.hidden)); break;
         case 'search': searchBar.hidden ? openSearch() : closeSearch(); break;
         case 'find-next': dispatchFind(searchInput.value === lastQuery ? 'again' : '', false); break;
         case 'find-prev': dispatchFind(searchInput.value === lastQuery ? 'again' : '', true); break;
