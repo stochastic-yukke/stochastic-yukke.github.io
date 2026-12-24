@@ -68,6 +68,9 @@ body {
     font-weight: 500;
     line-height: 1.7;
   }
+  p {
+    text-align: left;
+  }
 }
 
 .site-header,
@@ -184,7 +187,6 @@ h3 {
 p {
   margin: 0 0 1em;
   text-align: justify;
-  text-wrap: pretty;
   -webkit-hyphens: auto;
   hyphens: auto;
 }
