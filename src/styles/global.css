@@ -22,6 +22,7 @@
   --font-latin: "Gentium Plus", "STIX Two Text", "Palatino", "Times New Roman";
   --font-ja: "Toppan Bunkyu Mincho", "凸版文久明朝", "Toppan Bunkyu Mincho Pr6N", "凸版文久明朝 Pr6N", "Zen Old Mincho", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho";
   --font-title: "Oradano Title", var(--font-latin), var(--font-ja);
+  --font-heading: var(--font-latin), "Klee One", var(--font-ja);
 }
 
 ::selection {
@@ -153,6 +154,7 @@ h3 {
   font-weight: 600;
   text-wrap: balance;
   font-feature-settings: "palt";
+  font-family: var(--font-heading);
 }
 
 h1 {
@@ -181,6 +183,12 @@ p {
   margin: 0 0 1em;
   text-align: justify;
   text-wrap: pretty;
+}
+
+@media (max-width: 768px) {
+  p {
+    text-align: left;
+  }
 }
 
 ul,
