@@ -185,6 +185,8 @@ p {
   margin: 0 0 1em;
   text-align: justify;
   text-wrap: pretty;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 ul,
