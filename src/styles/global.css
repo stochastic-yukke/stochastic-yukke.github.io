@@ -17,7 +17,7 @@
   color-scheme: light;
 
   --paper: #FAF9F5;
-  --ink: #0b101d;
+  --ink: #2b303b;
   --ink-soft: #5C5A57;
   --rule: #d2cdc0;
   --link: #CE1E54;
@@ -63,7 +63,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-latin), var(--font-ja), serif;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.9;
   line-break: strict;
   overflow-wrap: break-word;
@@ -72,7 +72,7 @@ body {
 
 @media (max-width: 768px) {
   html {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
   body {
     font-weight: 500;
@@ -177,6 +177,7 @@ h3 {
 strong,
 b {
   font-weight: 700;
+  color: #000000;
 }
 
 h1 {
@@ -220,7 +221,7 @@ li {
 
 a {
   color: var(--link);
-  font-weight: 600;
+  font-weight: 700;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
   transition: color 0.2s ease, text-decoration-thickness 0.2s ease;
@@ -517,7 +518,7 @@ main {
 
 /* 証明の左の縦棒 */
 .proof {
-  margin-left: 1em;
+  margin-left: .5em;
   padding-left: calc(0.5em + 3px);
   margin-right: 1em;
   border-left: 3px solid var(--ink-soft);
