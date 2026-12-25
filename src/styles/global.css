@@ -431,6 +431,25 @@ pre > code > .line::before {
   padding-block: 0.2em;
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 90, 87, 0.25) transparent;
+}
+
+.katex-display::-webkit-scrollbar {
+  height: 6px;
+}
+
+.katex-display::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.katex-display::-webkit-scrollbar-thumb {
+  background: rgba(92, 90, 87, 0.25);
+  border-radius: 10px;
+}
+
+.katex-display::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 90, 87, 0.45);
 }
 
 /* 定理環境 */
@@ -647,12 +666,12 @@ main {
   -webkit-mask-image: radial-gradient(
     ellipse 200% 100% at bottom center,
     transparent calc(var(--p) * 150% - 20%),
-    black calc(var(--p) * 150%)
+    black max(0.1%, calc(var(--p) * 150%))
   );
   mask-image: radial-gradient(
     ellipse 200% 100% at bottom center,
     transparent calc(var(--p) * 150% - 20%),
-    black calc(var(--p) * 150%)
+    black max(0.1%, calc(var(--p) * 150%))
   );
 }
 

@@ -206,9 +206,23 @@ const heroChars = [...siteName].map((ch, k) => {
           var bgCanvas = document.createElement('canvas');
           var bgCtx = bgCanvas.getContext('2d', { alpha: false });
 
+          // safariがちカス定期
+          var lastCanvasWidth = 0;
+          var lastCanvasHeight = 0;
+
           function initCanvas() {
-            w = window.innerWidth;
-            h = window.innerHeight * 1.2;
+            var currentWidth = window.innerWidth;
+            var currentHeight = window.innerHeight * 1.2;
+
+            if (lastCanvasWidth === currentWidth && Math.abs(lastCanvasHeight - currentHeight) < 150) {
+              return;
+            }
+
+            lastCanvasWidth = currentWidth;
+            lastCanvasHeight = currentHeight;
+
+            w = currentWidth;
+            h = currentHeight;
             dpr = Math.min(window.devicePixelRatio || 1, 2);
 
             // メインキャンバスの初期化
