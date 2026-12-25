@@ -3,11 +3,11 @@
 1. fonts-src/ に Oradano明朝(.ttf or .otf)を置く
 2. ファイル名に "oradano" が含まれていれば自動で見つける
 
-3. 実行(プロジェクト直下)：
+3. 実行(プロジェクト直下):
   docker run --rm -v "$PWD":/app -w /app python:3.12 \
     sh -c "pip install -q fonttools brotli && python scripts/subset_fonts.py"
 
-サイト名（src/layouts/Layout.astro の siteName）を変えることがあればもう一度実行。
+サイト名(src/layouts/Layout.astro の siteName)を変えることがあればもう一度実行。
 できた public/fonts/oradano-subset.woff2 はリポジトリに入れておく。
 """
 

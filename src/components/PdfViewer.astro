@@ -51,7 +51,6 @@ const { file } = Astro.props;
 
   pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
-  // PDF内の目次1項目
   type OutlineItem = { title: string; dest: any; url?: string | null; items?: OutlineItem[] };
   type MatchCount = { current: number; total: number };
 
@@ -93,7 +92,7 @@ const { file } = Astro.props;
     });
     linkService.setViewer(viewer);
 
-    // 倍率：「幅に合わせる」のときは，画面幅が変わっても追従
+    // 幅に合わせているときは，画面幅が変わっても追従
     let fit = true;
     const fitWidth = () => {
       fit = true;

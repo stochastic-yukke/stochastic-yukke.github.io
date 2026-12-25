@@ -1,5 +1,5 @@
 ---
-title: ガロア対応のメモ
+title: Galois対応のメモ
 date: 2026-11-05
 category: [math]
 <!-- draft: true -->
@@ -17,7 +17,7 @@ $L/K$ を有限ガロア拡大とし，$G = \Gal(L/K)$ とおく。
 
 <div class="theorem">
 
-中間体 $E$ に部分群 $\Gal(L/E)$ を，部分群 $H \le G$ に固定体 $L^{H}$ を対応させる写像は，$K \subset E \subset L$ をみたす体 $E$ の全体と $G$ の部分群の全体のあいだの，包含関係を逆にする全単射を与える。
+中間体 $E$ に部分群 $\Gal(L/E)$ を，部分群 $H \le G$ に固定体 $L^{H}$ を対応させる写像は，$K \subset E \subset L$ をみたす体 $E$ の全体と $G$ の部分群の全体のあいだの，包含関係を逆にする全単射を与える。**これは正しい()** *ああ体((* ***by definition!***
 
 </div>
 
