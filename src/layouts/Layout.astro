@@ -5,6 +5,7 @@ import '@fontsource/gentium-plus/700.css';
 import '@fontsource/gentium-plus/700-italic.css';
 import '@fontsource-variable/baskervville-sc';
 import '@fontsource/zen-old-mincho/400.css';
+import '@fontsource/zen-old-mincho/500.css';
 import '@fontsource/zen-old-mincho/700.css';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
@@ -200,21 +201,87 @@ const heroChars = [...siteName].map((ch, k) => {
         var canvas = document.getElementById('starfield');
         if (canvas) {
           var ctx = canvas.getContext('2d');
-          var w = window.innerWidth;
-          var h = window.screen.height;
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var w, h, dpr, shootingStars;
+          // オフスクリーンキャンバス(キャッシュ用)
+          var bgCanvas = document.createElement('canvas');
+          var bgCtx = bgCanvas.getContext('2d', { alpha: false });
 
-          canvas.width = w * dpr;
-          canvas.height = h * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          function initCanvas() {
+            w = window.innerWidth;
+            h = window.innerHeight * 1.2;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-          var n = Math.round((w * h) / 4500);
-          for (var i = 0; i < n; i++) {
-            ctx.beginPath();
-            ctx.arc(Math.random() * w, Math.random() * h, 0.4 + Math.random() * 1.5, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + Math.random().toFixed(2) + ')';
-            ctx.fill();
+            // メインキャンバスの初期化
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            // キャッシュ用のキャンバスの初期化
+            bgCanvas.width = w * dpr;
+            bgCanvas.height = h * dpr;
+            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            bgCtx.fillStyle = '#0b101d';
+            bgCtx.fillRect(0, 0, w, h);
+
+            var n = Math.round((w * h) / 4500);
+            for (var i = 0; i < n; i++) {
+              bgCtx.fillStyle = 'rgba(255, 255, 255, ' + Math.random().toFixed(2) + ')';
+              bgCtx.beginPath();
+              bgCtx.arc(Math.random() * w, Math.random() * h, 0.4 + Math.random() * 1.5, 0, Math.PI * 2);
+              bgCtx.fill();
+            }
+
+            shootingStars = [];
           }
+
+          function drawStarfield() {
+            ctx.drawImage(bgCanvas, 0, 0, canvas.width, canvas.height, 0, 0, w, h);
+
+            if (Math.random() < 0.01) {
+              shootingStars.push({
+                x: Math.random() * w,
+                y: 0,
+                length: Math.random() * 80 + 30,
+                speed: Math.random() * 10 + 5,
+                thickness: Math.random() * 2 + 0.5,
+                angle: Math.PI / 4 + (Math.random() * 0.5 - 0.1),
+                alpha: 1
+              });
+            }
+
+            for (var j = shootingStars.length - 1; j >= 0; j--) {
+              var ss = shootingStars[j];
+              var endX = ss.x - Math.cos(ss.angle) * ss.length;
+              var endY = ss.y - Math.sin(ss.angle) * ss.length;
+
+              var grad = ctx.createLinearGradient(ss.x, ss.y, endX, endY);
+              grad.addColorStop(0, 'rgba(255, 255, 255, ' + ss.alpha + ')');
+              grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+              ctx.globalAlpha = 1;
+              ctx.beginPath();
+              ctx.moveTo(ss.x, ss.y);
+              ctx.lineTo(endX, endY);
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = ss.thickness;
+              ctx.stroke();
+
+              ss.x += Math.cos(ss.angle) * ss.speed;
+              ss.y += Math.sin(ss.angle) * ss.speed;
+              ss.alpha -= 0.02;
+
+              if (ss.alpha <= 0 || ss.y > h || ss.x > w) {
+                shootingStars.splice(j, 1);
+              }
+            }
+
+            requestAnimationFrame(drawStarfield);
+          }
+
+          addEventListener('resize', initCanvas, { passive: true });
+          initCanvas();
+          drawStarfield();
         }
       })();
     </script>

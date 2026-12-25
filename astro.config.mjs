@@ -7,6 +7,10 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   site: 'https://stochastic-yukke.github.io',
   markdown: {
+    shikiConfig: {
+      theme: 'catppuccin-macchiato',
+      wrap: false,
+    },
     remarkPlugins: [remarkMath],
     rehypePlugins: [
       [

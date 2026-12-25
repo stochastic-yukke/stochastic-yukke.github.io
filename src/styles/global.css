@@ -17,10 +17,11 @@
   color-scheme: light;
 
   --paper: #FAF9F5;
-  --ink: #1e1e1e;
-  --ink-soft: #5a6172;
+  --ink: #0b101d;
+  --ink-soft: #5C5A57;
   --rule: #d2cdc0;
-  --link: #b34255;;
+  --link: #CE1E54;
+  --selection-bg: #d95c50;
 
   --measure: 38em;
   --gutter: clamp(1.1rem, 5vw, 2.5rem);
@@ -34,7 +35,7 @@
 }
 
 ::selection {
-  background-color: #d95c50;
+  background-color: var(--selection-bg);
   color: var(--paper);
 }
 
@@ -63,7 +64,7 @@ body {
   color: var(--ink);
   font-family: var(--font-latin), var(--font-ja), serif;
   font-weight: 400;
-  line-height: 1.95;
+  line-height: 1.9;
   line-break: strict;
   overflow-wrap: break-word;
   font-kerning: normal;
@@ -71,11 +72,11 @@ body {
 
 @media (max-width: 768px) {
   html {
-    font-size: 1.08rem;
+    font-size: 1rem;
   }
   body {
     font-weight: 500;
-    line-height: 1.7;
+    line-height: 1.6;
   }
   p {
     text-align: left;
@@ -170,7 +171,7 @@ h3 {
   line-height: 1.5;
   text-wrap: balance;
   font-feature-settings: "palt";
-  letter-spacing: 0.02em;
+  letter-spacing: 0em;
 }
 
 strong,
@@ -219,6 +220,7 @@ li {
 
 a {
   color: var(--link);
+  font-weight: 600;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
   transition: color 0.2s ease, text-decoration-thickness 0.2s ease;
@@ -226,14 +228,9 @@ a {
 
 @media (hover: hover) {
   a:hover {
-    color: #8c2033;
+    color: #880E4F;
     text-decoration-thickness: 2px;
   }
-}
-
-a:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
 }
 
 a:focus-visible {
@@ -248,23 +245,180 @@ hr {
 }
 
 blockquote {
-  margin: 1.2em 0;
-  padding-left: 1em;
-  border-left: 2px solid var(--rule);
-  color: var(--ink-soft);
+  position: relative;
+  isolation: isolate;
+  margin: 2em 1em 1.5em;
+  padding: 1.2em 1.5em;
+  background: rgba(114, 140, 105, 0.06);
+  border-radius: 6px;
+  border-left: none;
+  font-style: italic;
+  color: var(--ink);
 }
 
+blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: -0.1em;
+  top: -0.2em;
+  color: #538f3e;
+  font-size: 6em;
+  line-height: 1;
+  font-family: var(--font-latin), serif;
+  opacity: 0.8;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 2階層目以降 */
+blockquote blockquote {
+  margin: 1.2em 0 1.2em 0.5em;
+  padding: 0 0 0 1em;
+  background: transparent;
+  border-left: 2px solid var(--ink-soft);
+  border-radius: 0;
+}
+
+blockquote blockquote::before {
+  content: none;
+  display: none;
+}
+
+/* Code block */
+/* Color Palette based on Catppuccin Macchiato (MIT License) */
 pre,
 code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Code", monospace;
   font-size: 0.88em;
 }
 
+:not(pre) > code {
+  background: rgba(11, 16, 29, 0.06);
+  color: var(--link);
+  padding: 0.15em 0.3em;
+  border-radius: 4px;
+}
+
 pre {
+  position: relative;
+  background: #24273a;
+  border: 1px solid #363a4f;
+  border-radius: 10px;
+  padding: 54px 0 48px;
+  margin: 2em 0;
+  color: #cad3f5;
+  line-height: 1.7;
+  overflow: hidden;
+}
+
+/* window header */
+pre::before {
+  /* Astroの出力するデータ属性があれば取得しとく */
+  content: attr(data-language);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+
+  background:
+    radial-gradient(circle at 20px 19px, #ff5f56 5.5px, transparent 6px),
+    radial-gradient(circle at 40px 19px, #ffbd2e 5.5px, transparent 6px),
+    radial-gradient(circle at 60px 19px, #27c93f 5.5px, transparent 6px),
+    radial-gradient(circle at 20px 19px, rgba(0,0,0,0.2) 6.5px, transparent 7px),
+    radial-gradient(circle at 40px 19px, rgba(0,0,0,0.2) 6.5px, transparent 7px),
+    radial-gradient(circle at 60px 19px, rgba(0,0,0,0.2) 6.5px, transparent 7px),
+    #1e2030;
+  border-bottom: 1px solid #363a4f;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8087a2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* 言語名が自動取得できない場合 */
+pre.language-python::before { content: "PYTHON"; }
+pre.language-tex::before { content: "TEX"; }
+pre.language-lean::before { content: "LEAN"; }
+pre.language-html::before { content: "HTML"; }
+pre.language-css::before { content: "CSS"; }
+pre.language-js::before, pre.language-javascript::before { content: "JAVASCRIPT"; }
+pre.language-ts::before, pre.language-typescript::before { content: "TYPESCRIPT"; }
+pre.astro-code[data-language=""]::before,
+pre.astro-code:not([data-language])::before {
+  content: "TEXT";
+}
+pre.astro-code[data-language="sh"]::before,
+pre.astro-code[data-language="bash"]::before,
+pre.astro-code[data-language="zsh"]::before,
+pre.astro-code[data-language="shell"]::before,
+pre.astro-code[data-language="terminal"]::before {
+  content: "TERMINAL";
+}
+
+/* window footer */
+pre::after {
+  content: "UTF-8   LF   Catppuccin";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  background: #1e2030;
+  border-top: 1px solid #363a4f;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+
+  color: #8087a2;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  white-space: pre;
+  z-index: 10;
+  pointer-events: none;
+}
+
+pre > code {
+  display: block;
   overflow-x: auto;
-  padding: 0.8em 1em;
-  background: rgba(30, 36, 51, 0.05);
-  line-height: 1.6;
+  padding: 0;
+  font-size: 13.5px;
+  counter-reset: line;
+}
+
+/* Astro (Shiki) が出力 */
+pre > code > .line {
+  display: inline-block;
+  width: 100%;
+  counter-increment: line;
+  padding-right: 16px;
+}
+
+/* 行番号 */
+pre > code > .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 3.5em;
+  margin-right: 1.5em;
+  text-align: right;
+  color: #5b6078;
+  user-select: none;
 }
 
 /* KaTeX */
@@ -337,20 +491,22 @@ main {
   width: min(10em, 50%);
   aspect-ratio: 2.5 / 1;
   background: url("/images/leaf-green.webp") no-repeat right bottom / contain;
-  opacity: 0.5;
+  opacity: 0.8;
   pointer-events: none;
   transform: rotate(180deg);
 }
 
 /* 証明の左の縦棒 */
 .proof {
-  padding-left: .5em;
+  margin-left: 1em;
+  padding-left: calc(0.5em + 3px);
   margin-right: 1em;
-  border-left: 2px solid var(--ink-soft);
+  border-left: 3px solid var(--ink-soft);
+  box-shadow: inset 2px 0 0 0 var(--paper), inset 3px 0 0 0 var(--ink-soft);
 }
 
 .remark, .example {
-  font-size: 0.8em;
+  font-size: 0.9em;
   margin-right: 1.5em;
   margin-left: 1em;
 }
@@ -488,8 +644,16 @@ main {
   z-index: 0;
   background-color: #0b101d;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to top, transparent calc(var(--p) * 200% - 100%), black calc(var(--p) * 200%));
-  mask-image: linear-gradient(to top, transparent calc(var(--p) * 200% - 100%), black calc(var(--p) * 200%));
+  -webkit-mask-image: radial-gradient(
+    ellipse 200% 100% at bottom center,
+    transparent calc(var(--p) * 150% - 20%),
+    black calc(var(--p) * 150%)
+  );
+  mask-image: radial-gradient(
+    ellipse 200% 100% at bottom center,
+    transparent calc(var(--p) * 150% - 20%),
+    black calc(var(--p) * 150%)
+  );
 }
 
 #starfield {

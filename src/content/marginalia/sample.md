@@ -5,7 +5,16 @@ category: [math]
 <!-- draft: true -->
 ---
 
-表示の確認用のページです。本文中の式は $\Gal(L/K)$，$\C$ のように書き，独立させたい式は次のように書きます。
+表示の確認用のページです。
+
+```python
+import os
+
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Catppuccin")
+```
 
 $$
 \sum_{k=0}^{n} \binom{n}{k} x^{k} y^{n-k} = (x+y)^{n}
