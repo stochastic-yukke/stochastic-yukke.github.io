@@ -1,0 +1,16 @@
+---
+title: "高校山岳部 写真まとめ"
+date: 2026-12-26
+category: [登山]
+---
+
+import { Image } from 'astro:assets';
+import ptarmiganImg from '../../assets/ptarmigan.jpg';
+
+高校の山岳部の活動の際に撮った写真の一部をここに掲載します。
+
+<Image src={ptarmiganImg} alt="雷鳥" class="wrap-left" />
+
+このテキストは雷鳥の写真の右側に回り込んで表示されます。
+Astroの Image コンポーネントを使用しているため，写真は `src/assets/` から自動的にWebPへ変換・最適化されつつ，先ほど `global.css` に追加した `.wrap-left` のスタイルが適用されます。
+画像の高さを超えると，テキストは再び画面全体の幅に戻ります。

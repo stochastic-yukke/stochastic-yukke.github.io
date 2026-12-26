@@ -1,5 +1,5 @@
 ---
-title: Galois対応のメモ
+title: 表示確認ページGaloisです
 date: 2026-11-05
 category: [math]
 <!-- draft: true -->

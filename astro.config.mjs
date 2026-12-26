@@ -3,9 +3,12 @@ import { defineConfig } from 'astro/config';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+import mdx from '@astrojs/mdx';
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://stochastic-yukke.github.io',
+
   markdown: {
     shikiConfig: {
       theme: 'catppuccin-macchiato',
@@ -40,6 +43,7 @@ export default defineConfig({
       ],
     ],
   },
+
   vite: {
     build: {
       cssCodeSplit: true,
@@ -54,5 +58,7 @@ export default defineConfig({
         }
       }
     }
-  }
+  },
+
+  integrations: [mdx()]
 });

@@ -21,7 +21,8 @@ category: [Language, 雑記]
 
   なるほど，と思うわけだが，別の情報源，例えばテキトーに[wikipedia](https://en.wikipedia.org/wiki/Basel)を見てみると結構違うことが書いてある。よくわからない。このwikipediaのページで言えばNameの項目に詳しく書いてあるが，かなり由来は曖昧なようなので，ここではバーゼルの由来に関して議論することはせず，関連する語源を紹介するだけにしよ。
 
-    脚注に書いてある通り，ギリシア語 βασιλεύς/basileús(vasiléfs) は，「王」や「君主」を意味する；
-    - ハリポタ(Harry Potterのことです←~~説明するくらいなら略さず書けばいいのに~~)でお馴染みのバジリスクは，もともとヨーロッパで伝承されてきた存在だが，語としては，βασιλεύς(王) + -ίσκος という，βασιλεύς の diminutive の形であるそうだ([etymonline](https://www.etymonline.com/word/basilisk)，[ΛΟΓΕΙΟΝ](https://logeion.uchicago.edu/%CE%B2%CE%B1%CF%83%CE%B9%CE%BB%CE%AF%CF%83%CE%BA%CE%BF%CF%82)等)。
-    - 有名かもしれないが，バジル(英語ではbasil ←/ˈbæzəl/って読むやつね)も，βασιλεύςから来ているんだそうな(同上 等)。
-- 
+  脚注に書いてある通り，ギリシア語 βασιλεύς/basileús(vasiléfs) は，「王」や「君主」を意味する；
+  - ハリポタ(Harry Potterのことです←~~説明するくらいなら略さず書けばいいのに~~)でお馴染みのバジリスクは，もともとヨーロッパで伝承されてきた存在だが，語としては，βασιλεύς(王) + -ίσκος という，βασιλεύς の diminutive の形であるそうだ([etymonline](https://www.etymonline.com/word/basilisk)，[ΛΟΓΕΙΟΝ](https://logeion.uchicago.edu/%CE%B2%CE%B1%CF%83%CE%B9%CE%BB%CE%AF%CF%83%CE%BA%CE%BF%CF%82)等)。
+  - 有名かもしれないが，バジル(英語ではbasil ←/ˈbæzəl/って読むやつね)も，βασιλεύςから来ているんだそうな(同上 等)。
+
+  暇な時に追記していきます。

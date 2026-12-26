@@ -209,6 +209,35 @@ p {
   hyphens: auto;
 }
 
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em auto;
+  border-radius: 4px;
+}
+
+main img.wrap-right {
+  display: inline;
+  float: right;
+  max-width: 50%;
+  margin: 0.5em 0 1em 1.5em;
+}
+
+main img.wrap-left {
+  display: inline;
+  float: left;
+  max-width: 50%;
+  margin: 0.5em 1.5em 1em 0;
+}
+
+main img.wrap-right::after,
+main img.wrap-left::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
 ul,
 ol {
   margin: 0 0 1em;
