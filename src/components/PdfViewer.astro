@@ -8,30 +8,52 @@ const { file } = Astro.props;
 
 <div class="pdf-viewer-root" data-pdf-viewer data-file={file}>
   <div class="pdf-toolbar" role="toolbar" aria-label="PDFビューワの操作">
-    <button type="button" data-act="outline" aria-expanded="false" aria-controls="pdf-outline" disabled>目次</button>
+    <button type="button" data-act="outline" aria-expanded="false" aria-controls="pdf-outline" title="目次" disabled>
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+    </button>
 
-    <button type="button" data-act="prev" aria-label="前のページ">‹</button>
+    <button type="button" data-act="prev" aria-label="前のページ" title="前のページ">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
     <label class="pdf-page">
       <input type="number" min="1" value="1" inputmode="numeric" aria-label="ページ番号" data-page />
       <span>/ <span data-count>–</span></span>
     </label>
-    <button type="button" data-act="next" aria-label="次のページ">›</button>
+    <button type="button" data-act="next" aria-label="次のページ" title="次のページ">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
 
     <span class="pdf-spacer"></span>
 
-    <button type="button" data-act="zoom-out" aria-label="縮小">−</button>
-    <button type="button" data-act="zoom-in" aria-label="拡大">＋</button>
-    <button type="button" data-act="fit">幅に合わせる</button>
-    <button type="button" data-act="search" aria-expanded="false" aria-controls="pdf-search" title="検索 (Ctrl/⌘ + F)">検索</button>
-    <a class="pdf-download" href={file} download>ダウンロード</a>
+    <button type="button" data-act="zoom-out" aria-label="縮小" title="縮小">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </button>
+    <button type="button" data-act="zoom-in" aria-label="拡大" title="拡大">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </button>
+    <button type="button" data-act="fit" aria-label="幅に合わせる" title="幅に合わせる">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+    </button>
+    <button type="button" data-act="search" aria-expanded="false" aria-controls="pdf-search" title="検索 (Ctrl/⌘ + F)">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </button>
+    <a class="pdf-download" href={file} download title="ダウンロード" aria-label="ダウンロード">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+    </a>
   </div>
 
   <div class="pdf-search" id="pdf-search" hidden>
     <input type="search" placeholder="PDF内を検索" aria-label="PDF内を検索" autocomplete="off" data-search />
-    <button type="button" data-act="find-prev" aria-label="前の一致" title="前の一致 (Shift + Enter)">↑</button>
-    <button type="button" data-act="find-next" aria-label="次の一致" title="次の一致 (Enter)">↓</button>
+    <button type="button" data-act="find-prev" aria-label="前の一致" title="前の一致 (Shift + Enter)">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+    <button type="button" data-act="find-next" aria-label="次の一致" title="次の一致 (Enter)">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+    </button>
     <span class="pdf-matches" data-matches aria-live="polite"></span>
-    <button type="button" data-act="find-close" aria-label="検索を閉じる" title="閉じる (Esc)">×</button>
+    <button type="button" data-act="find-close" aria-label="検索を閉じる" title="閉じる (Esc)">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
   </div>
 
   <div class="pdf-stage">
@@ -223,8 +245,8 @@ const { file } = Astro.props;
     eventBus.on('updatefindmatchescount', (e: { matchesCount: MatchCount }) => showCount(e.matchesCount));
     eventBus.on('updatefindcontrolstate', (e: { state: number; matchesCount: MatchCount }) => {
       // state: 0=見つかった, 1=見つからない, 2=先頭に戻った, 3=検索中
-      if (e.state === 1) matches.textContent = '見つかりません';
-      else if (e.state === 3) matches.textContent = '検索中…';
+      if (e.state === 1) matches.textContent = 'Not Found';
+      else if (e.state === 3) matches.textContent = 'Searching…';
       else showCount(e.matchesCount);
     });
 
@@ -323,14 +345,14 @@ const { file } = Astro.props;
 </script>
 
 <style is:global>
-  /* ビューワは本文の幅より広く */
   .pdf-viewer-root {
     position: relative;
     left: 50%;
     translate: -50%;
     width: min(100vw - 2 * var(--gutter), 52rem);
-    margin-block: 1em 2em;
-    font-size: 0.85em;
+    margin-block: 2em 3em;
+    font-size: 0.9em;
+    color: var(--ink);
   }
 
   .pdf-toolbar,
@@ -338,8 +360,10 @@ const { file } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5em;
-    padding-bottom: 0.6em;
+    gap: 0.8em;
+    padding: 0.8em 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1em;
   }
 
   .pdf-search[hidden],
@@ -348,62 +372,95 @@ const { file } = Astro.props;
     display: none;
   }
 
+  .pdf-viewer-root button[data-act="outline"] svg,
+  .pdf-viewer-root button[data-act="fit"] svg,
+  .pdf-viewer-root button[data-act="search"] svg {
+    stroke-width: 2;
+  }
+
   .pdf-spacer {
     flex: 1;
   }
 
   .pdf-viewer-root button,
   .pdf-toolbar .pdf-download {
-    padding: 0.15em 0.8em;
-    border: 1px solid var(--rule);
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    line-height: 1.7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3em;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    line-height: 1;
     text-decoration: none;
     cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .pdf-viewer-root svg {
+    width: 1.3em;
+    height: 1.3em;
+    stroke-width: 1.5;
   }
 
   .pdf-viewer-root button:hover:not(:disabled),
   .pdf-toolbar .pdf-download:hover {
-    background: rgba(37, 47, 70, 0.06);
+    color: var(--link);
+    background: transparent;
+  }
+
+  .pdf-viewer-root button[data-act="prev"],
+  .pdf-viewer-root button[data-act="next"],
+  .pdf-viewer-root button[data-act="zoom-in"],
+  .pdf-viewer-root button[data-act="zoom-out"],
+  .pdf-viewer-root button[data-act="find-prev"],
+  .pdf-viewer-root button[data-act="find-next"] {
+    font-size: 1.2em;
+    padding: 0.1em 0.4em;
   }
 
   .pdf-viewer-root button:disabled {
-    color: var(--ink-soft);
-    opacity: 0.5;
+    color: #ccc;
     cursor: default;
   }
 
   .pdf-viewer-root button[aria-expanded='true'] {
-    background: rgba(37, 47, 70, 0.1);
+    color: var(--link);
+    font-weight: 700;
   }
 
   .pdf-viewer-root button:focus-visible,
   .pdf-viewer-root input:focus-visible,
   .pdf-container:focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 2px;
+    outline: 2px dashed var(--rule);
+    outline-offset: 4px;
   }
 
   .pdf-page {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.4em;
+    gap: 0.2em;
+    color: var(--ink-soft);
   }
 
   .pdf-page input,
   .pdf-search input {
-    padding: 0.1em 0.2em;
-    border: 0;
-    border-bottom: 1px solid var(--ink-soft);
+    padding: 0.2em 0.4em;
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--rule);
     background: transparent;
     color: var(--ink);
     font: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .pdf-page input:focus,
+  .pdf-search input:focus {
+    border-bottom-color: var(--link);
   }
 
   .pdf-page input {
-    width: 3.4em;
+    width: 3em;
     text-align: center;
     appearance: textfield;
     -moz-appearance: textfield;
@@ -415,21 +472,24 @@ const { file } = Astro.props;
 
   .pdf-search input {
     flex: 1;
-    min-width: 8em;
-    max-width: 22em;
+    min-width: 10em;
+    max-width: 20em;
   }
 
   .pdf-matches {
     min-width: 5em;
     color: var(--ink-soft);
+    font-size: 0.9em;
   }
 
   .pdf-stage {
     position: relative;
-    height: calc(100dvh - 11rem);
-    min-height: 22rem;
+    height: calc(100dvh - 15rem);
+    min-height: 28rem;
     border: 1px solid var(--rule);
-    background: #e6e1d4;
+    background: rgba(43, 48, 59, 0.04);
+    border-radius: 4px;
+    overflow: hidden;
   }
 
   .pdf-container {
@@ -440,25 +500,38 @@ const { file } = Astro.props;
     -webkit-overflow-scrolling: touch;
   }
 
+  .pdf-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .pdf-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .pdf-container::-webkit-scrollbar-thumb {
+    background: rgba(43, 48, 59, 0.15);
+    border-radius: 4px;
+  }
+  .pdf-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(43, 48, 59, 0.3);
+  }
+
   .pdf-viewer-root .pdfViewer {
     line-height: 1;
     text-align: left;
   }
 
   .pdf-viewer-root .pdfViewer .page {
-    margin: 0.8rem auto;
+    margin: 1.5rem auto;
     border: 0;
     border-image: none;
-    box-shadow: 0 1px 6px rgba(37, 47, 70, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   }
 
-  /* 検索の一致箇所の色 */
   .pdf-viewer-root .textLayer {
-    --highlight-bg-color: rgba(214, 160, 40, 0.4);
-    --highlight-selected-bg-color: rgba(162, 44, 50, 0.45);
+    --highlight-bg-color: rgba(206, 30, 84, 0.2);
+    --highlight-selected-bg-color: rgba(206, 30, 84, 0.5);
   }
 
-  /* 目次パネル */
   .pdf-outline {
     position: absolute;
     inset: 0 auto 0 0;
@@ -466,11 +539,11 @@ const { file } = Astro.props;
     width: min(85%, 18rem);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0.6em 0.4em;
+    padding: 1em;
     border-right: 1px solid var(--rule);
     background: var(--paper);
-    box-shadow: 2px 0 8px rgba(37, 47, 70, 0.12);
-    line-height: 1.6;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.05);
+    line-height: 1.8;
   }
 
   .pdf-outline ul {
@@ -480,11 +553,10 @@ const { file } = Astro.props;
   }
 
   .pdf-outline ul ul {
-    padding-left: 1em;
-  }
+    padding-left: 1.2em;
 
   .pdf-outline li {
-    margin: 0;
+    margin: 0.2em 0;
   }
 
   .pdf-outline button {
@@ -493,6 +565,13 @@ const { file } = Astro.props;
     padding: 0.2em 0.5em;
     border: 0;
     text-align: left;
+    color: var(--ink);
+  }
+
+  .pdf-outline button:hover {
+    color: var(--link);
+    background: rgba(206, 30, 84, 0.04);
+    border-radius: 2px;
   }
 
   @media (min-width: 46rem) {
@@ -517,9 +596,11 @@ const { file } = Astro.props;
     text-align: center;
     color: var(--ink-soft);
     pointer-events: none;
+    font-style: italic;
   }
 
   .pdf-status a {
     pointer-events: auto;
+    color: var(--link);
   }
 </style>

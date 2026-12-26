@@ -159,9 +159,9 @@ const heroChars = [...siteName].map((ch, k) => {
             for (var i = 0; i < n; i++) {
               var rand = Math.random();
 
-              if (rand < 0.03) {
+              if (rand < 0.1) {
                 bgCtx.fillStyle = 'rgba(206, 30, 84, ' + (0.5 + Math.random() * 0.5).toFixed(2) + ')';
-              } else if (rand < 0.1) {
+              } else if (rand < 0.2) {
                 bgCtx.fillStyle = 'rgba(109, 245, 61, ' + (0.5 + Math.random() * 0.5).toFixed(2) + ')';
               } else {
                 bgCtx.fillStyle = 'rgba(255, 255, 255, ' + Math.random().toFixed(2) + ')';
@@ -181,7 +181,7 @@ const heroChars = [...siteName].map((ch, k) => {
       function drawStarfield() {
         ctx.drawImage(bgCanvas, 0, 0, canvas.width, canvas.height, 0, 0, w, h);
 
-        if (Math.random() < 0.01) {
+        if (Math.random() < 0.008) {
           shootingStars.push({
             x: Math.random() * w,
             y: 0,

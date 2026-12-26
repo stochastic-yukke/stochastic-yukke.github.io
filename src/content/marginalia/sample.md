@@ -60,6 +60,8 @@ $$
 \prod_{p \,:\, \text{prime}} \frac{1}{1-p^{-s}} = \sum_{n=1}^{\infty} \frac{1}{n^{s}} = \zeta(s) \quad (\mathrm{Re}\, s > 1),\qquad \zeta(2) = \frac{\pi^{2}}{6} = 1.6449\ldots, \qquad H_q(S^n,\mathbb{Z}) \simeq H_{q-1}(S^{n-1}, \mathbb{Z}), \qquad asdfgbgfgfesdg
 $$
 
+適当な数式でござる。
+
 </div>
 
 <div class="example">

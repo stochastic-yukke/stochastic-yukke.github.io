@@ -630,6 +630,17 @@ main {
   transform: translateY(0.5em);
 }
 
+/* Lozenge */
+.remark > p:last-child::after,
+.example > p:last-child::after {
+  content: "\00A0\00A0\00A0\00A0\25CA";
+  color: var(--ink-soft);
+  font-size: 1em;
+  white-space: nowrap;
+  position: relative;
+  top: 0.2em;
+}
+
 /* トップページのhero */
 :root {
   --hero-size: clamp(2.6rem, 14vw, 4.2rem);
