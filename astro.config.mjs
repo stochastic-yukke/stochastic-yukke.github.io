@@ -22,6 +22,7 @@ export default defineConfig({
             '\\Q': '\\mathbb{Q}',
             '\\R': '\\mathbb{R}',
             '\\C': '\\mathbb{C}',
+            '\\F': '\\mathbb{F}',
             '\\Gal': '\\operatorname{Gal}',
             '\\Hom': '\\operatorname{Hom}',
             '\\id': '\\mathrm{id}',
@@ -39,4 +40,19 @@ export default defineConfig({
       ],
     ],
   },
+  vite: {
+    build: {
+      cssCodeSplit: true,
+      assetsInlineLimit: 4096,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('@fontsource')) {
+              return 'fonts';
+            }
+          }
+        }
+      }
+    }
+  }
 });
