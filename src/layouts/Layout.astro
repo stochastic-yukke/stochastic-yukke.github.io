@@ -8,7 +8,8 @@ import '@fontsource/zen-old-mincho/500.css';
 import '@fontsource/zen-old-mincho/700.css';
 import '../styles/global.css';
 
-// Markdownページではfrontmatterを渡す。Astroページではtitleを直接渡す。
+import Hero from '../components/Hero.astro';
+
 interface Props {
   title?: string;
   hero?: boolean;
@@ -20,18 +21,6 @@ const title = Astro.props.title ?? frontmatter?.title;
 
 const siteName = '真砂なす数なき山顚の';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
-
-// hero
-const heroSplit = [4, 3, 3];
-const heroChars = [...siteName].map((ch, k) => {
-  let g = 0;
-  let r = k;
-  while (g < heroSplit.length - 1 && r >= heroSplit[g]) {
-    r -= heroSplit[g];
-    g += 1;
-  }
-  return { ch, k, g, r };
-});
 ---
 
 <!doctype html>
@@ -41,40 +30,24 @@ const heroChars = [...siteName].map((ch, k) => {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f2eb" id="theme-color" />
     <title>{pageTitle}</title>
+
+    <link rel="preload" href="/fonts/oradano-subset.woff2" as="font" type="font/woff2" crossorigin />
+
     {isNote && (
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
     )}
-    <link rel="preload" href="/fonts/oradano-subset.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class={hero ? 'has-hero' : undefined}>
-    <header class="site-header">
-      {
-        hero ? (
-          <a class="site-title" href="/" aria-label={siteName}>
-            <span class="site-name" aria-hidden="true">
-              {heroChars.map((c) => (
-                <span class="ch" style={`--k:${c.k};--g:${c.g};--r:${c.r}`}>
-                  {c.ch}
-                </span>
-              ))}
-            </span>
-          </a>
-        ) : (
-          <a class="site-title" href="/">
-            <span class="site-name">{siteName}</span>
-          </a>
-        )
-      }
-    </header>
-    {hero && (
-      <>
-        <div class="night-sky" aria-hidden="true">
-          <canvas id="starfield"></canvas>
-        </div>
-        <div class="hero-spacer" aria-hidden="true" />
-        <div class="scroll-indicator" aria-hidden="true">Scroll</div>
-      </>
+
+    {hero ? (
+      <Hero />
+    ) : (
+      <header class="site-header">
+        <a class="site-title" href="/">
+          <span class="site-name">{siteName}</span>
+        </a>
+      </header>
     )}
 
     <main>
@@ -107,200 +80,6 @@ const heroChars = [...siteName].map((ch, k) => {
         &copy; {new Date().getFullYear()} <span class="site-name">{siteName}</span>
       </div>
     </footer>
-
-    <script is:inline>
-      (function () {
-        if (!document.querySelector('.has-hero')) return;
-        var root = document.documentElement;
-        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        var meta = document.querySelector('meta[name="theme-color"]');
-        var sky = document.querySelector('.night-sky');
-        var spacer = document.querySelector('.hero-spacer');
-
-        var scrollDist = 1;
-        var targetP = 0;
-        var currentP = 0;
-        var rafId = 0;
-        var lastTime = 0;
-        var lastSkyHidden = null;
-        var lastThemeDark = null;
-
-        function measure() {
-          var h = spacer ? spacer.offsetHeight : 0;
-          scrollDist = h > 0 ? h : innerHeight * 1.5;
-        }
-
-        function calcTarget() {
-          var p = Math.min(Math.max(scrollY / scrollDist, 0), 1);
-          return reduce ? (scrollY > 40 ? 1 : 0) : p;
-        }
-
-        function apply(p) {
-          root.style.setProperty('--p', p.toFixed(4));
-
-          var skyHidden = p >= 0.999;
-          if (sky && skyHidden !== lastSkyHidden) {
-            lastSkyHidden = skyHidden;
-            sky.style.visibility = skyHidden ? 'hidden' : 'visible';
-          }
-
-          var themeDark = p < 0.999;
-          if (meta && themeDark !== lastThemeDark) {
-            lastThemeDark = themeDark;
-            meta.setAttribute('content', themeDark ? '#0b101d' : '#f5f2eb');
-          }
-        }
-
-        function render(now) {
-          // safariがちでカス
-          var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
-          lastTime = now;
-
-          // フレームレート非依存Lerp
-          var factor = 1 - Math.exp(-10 * dt);
-          currentP += (targetP - currentP) * factor;
-
-          if (Math.abs(targetP - currentP) < 0.0005) {
-            currentP = targetP;
-            apply(currentP);
-            rafId = 0;
-            lastTime = 0;
-            return;
-          }
-
-          apply(currentP);
-          rafId = requestAnimationFrame(render);
-        }
-
-        function onScroll() {
-          targetP = calcTarget();
-          if (reduce) {
-            currentP = targetP;
-            apply(currentP);
-            return;
-          }
-          if (!rafId) {
-            lastTime = 0;
-            rafId = requestAnimationFrame(render);
-          }
-        }
-
-        function onResize() {
-          measure();
-          onScroll();
-        }
-
-        // 初回
-        measure();
-        targetP = calcTarget();
-        currentP = targetP;
-        apply(currentP);
-
-        addEventListener('scroll', onScroll, { passive: true });
-        addEventListener('resize', onResize, { passive: true });
-
-        var canvas = document.getElementById('starfield');
-        if (canvas) {
-          var ctx = canvas.getContext('2d');
-          var w, h, dpr, shootingStars;
-          // オフスクリーンキャンバス(キャッシュ用)
-          var bgCanvas = document.createElement('canvas');
-          var bgCtx = bgCanvas.getContext('2d', { alpha: false });
-
-          // safariがちカス定期
-          var lastCanvasWidth = 0;
-          var lastCanvasHeight = 0;
-
-          function initCanvas() {
-            var currentWidth = window.innerWidth;
-            var currentHeight = window.innerHeight * 1.2;
-
-            if (lastCanvasWidth === currentWidth && Math.abs(lastCanvasHeight - currentHeight) < 150) {
-              return;
-            }
-
-            lastCanvasWidth = currentWidth;
-            lastCanvasHeight = currentHeight;
-
-            w = currentWidth;
-            h = currentHeight;
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-            // メインキャンバスの初期化
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            // キャッシュ用のキャンバスの初期化
-            bgCanvas.width = w * dpr;
-            bgCanvas.height = h * dpr;
-            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            bgCtx.fillStyle = '#0b101d';
-            bgCtx.fillRect(0, 0, w, h);
-
-            var n = Math.round((w * h) / 4500);
-            for (var i = 0; i < n; i++) {
-              bgCtx.fillStyle = 'rgba(255, 255, 255, ' + Math.random().toFixed(2) + ')';
-              bgCtx.beginPath();
-              bgCtx.arc(Math.random() * w, Math.random() * h, 0.4 + Math.random() * 1.5, 0, Math.PI * 2);
-              bgCtx.fill();
-            }
-
-            shootingStars = [];
-          }
-
-          function drawStarfield() {
-            ctx.drawImage(bgCanvas, 0, 0, canvas.width, canvas.height, 0, 0, w, h);
-
-            if (Math.random() < 0.01) {
-              shootingStars.push({
-                x: Math.random() * w,
-                y: 0,
-                length: Math.random() * 80 + 30,
-                speed: Math.random() * 10 + 5,
-                thickness: Math.random() * 2 + 0.5,
-                angle: Math.PI / 4 + (Math.random() * 0.5 - 0.1),
-                alpha: 1
-              });
-            }
-
-            for (var j = shootingStars.length - 1; j >= 0; j--) {
-              var ss = shootingStars[j];
-              var endX = ss.x - Math.cos(ss.angle) * ss.length;
-              var endY = ss.y - Math.sin(ss.angle) * ss.length;
-
-              var grad = ctx.createLinearGradient(ss.x, ss.y, endX, endY);
-              grad.addColorStop(0, 'rgba(255, 255, 255, ' + ss.alpha + ')');
-              grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-              ctx.globalAlpha = 1;
-              ctx.beginPath();
-              ctx.moveTo(ss.x, ss.y);
-              ctx.lineTo(endX, endY);
-              ctx.strokeStyle = grad;
-              ctx.lineWidth = ss.thickness;
-              ctx.stroke();
-
-              ss.x += Math.cos(ss.angle) * ss.speed;
-              ss.y += Math.sin(ss.angle) * ss.speed;
-              ss.alpha -= 0.02;
-
-              if (ss.alpha <= 0 || ss.y > h || ss.x > w) {
-                shootingStars.splice(j, 1);
-              }
-            }
-
-            requestAnimationFrame(drawStarfield);
-          }
-
-          addEventListener('resize', initCanvas, { passive: true });
-          initCanvas();
-          drawStarfield();
-        }
-      })();
-    </script>
   </body>
 </html>
 
