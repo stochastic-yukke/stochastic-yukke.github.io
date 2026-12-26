@@ -156,12 +156,24 @@ const heroChars = [...siteName].map((ch, k) => {
         bgCtx.fillRect(0, 0, w, h);
 
         var n = Math.round((w * h) / 4500);
-        for (var i = 0; i < n; i++) {
-          bgCtx.fillStyle = 'rgba(255, 255, 255, ' + Math.random().toFixed(2) + ')';
-          bgCtx.beginPath();
-          bgCtx.arc(Math.random() * w, Math.random() * h, 0.4 + Math.random() * 1.5, 0, Math.PI * 2);
-          bgCtx.fill();
-        }
+            for (var i = 0; i < n; i++) {
+              var rand = Math.random();
+
+              if (rand < 0.03) {
+                bgCtx.fillStyle = 'rgba(206, 30, 84, ' + (0.5 + Math.random() * 0.5).toFixed(2) + ')';
+              } else if (rand < 0.1) {
+                bgCtx.fillStyle = 'rgba(109, 245, 61, ' + (0.5 + Math.random() * 0.5).toFixed(2) + ')';
+              } else {
+                bgCtx.fillStyle = 'rgba(255, 255, 255, ' + Math.random().toFixed(2) + ')';
+              }
+
+              bgCtx.beginPath();
+              var radius = 0.4 + Math.random() * 1.5;
+              // ちょいでか
+              if (rand < 0.06) radius += 0.4;
+              bgCtx.arc(Math.random() * w, Math.random() * h, radius, 0, Math.PI * 2);
+              bgCtx.fill();
+            }
 
         shootingStars = [];
       }
@@ -176,7 +188,7 @@ const heroChars = [...siteName].map((ch, k) => {
             length: Math.random() * 80 + 30,
             speed: Math.random() * 10 + 5,
             thickness: Math.random() * 2 + 0.5,
-            angle: Math.PI / 4 + (Math.random() * 0.5 - 0.1),
+            angle: Math.PI / 3 + (Math.random() * 0.5 - 0.1),
             alpha: 1
           });
         }
