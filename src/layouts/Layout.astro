@@ -6,7 +6,6 @@ import '@fontsource/gentium-plus/700-italic.css';
 import '@fontsource-variable/baskervville-sc';
 import '@fontsource/zen-old-mincho/500.css';
 import '@fontsource/zen-old-mincho/700.css';
-
 import '../styles/global.css';
 
 // Markdownページではfrontmatterを渡す。Astroページではtitleを直接渡す。
@@ -45,6 +44,7 @@ const heroChars = [...siteName].map((ch, k) => {
     {isNote && (
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
     )}
+    <link rel="preload" href="/fonts/oradano-subset.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class={hero ? 'has-hero' : undefined}>
